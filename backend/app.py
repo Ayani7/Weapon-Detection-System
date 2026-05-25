@@ -23,14 +23,14 @@ db = SQLAlchemy(app)
 # Twilio Account SID
 # Twilio Auth Token
 from dotenv import load_dotenv
-load_dotenv()
-
 import os
 
-account_sid = os.getenv("TWILIO_ACCOUNT_SID")
-auth_token = os.getenv("TWILIO_AUTH_TOKEN")
-TWILIO_PHONE_NUMBER = '+19894873490'      # Twilio Phone Number (from which SMS will be sent)     
-USER_PHONE_NUMBER = '+919635863535'        # User's phone number (to which SMS will be sent)        
+load_dotenv()
+
+TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
+TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
+TWILIO_PHONE_NUMBER = os.getenv("TWILIO_PHONE_NUMBER")
+USER_PHONE_NUMBER = os.getenv("USER_PHONE_NUMBER")
 
 # Initialize Twilio client
 client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
@@ -54,7 +54,7 @@ def send_sms_async(message):
     Thread(target=send_sms, args=(message,)).start()
 
 
-model = YOLO('models/my_model.pt')
+model = YOLO("yolov8n.pt")
 cap = cv2.VideoCapture(0)
 # cap = cv2.VideoCapture('../backend/guns1.mp4')
 # cap = cv2.VideoCapture('../backend/explosive2.mp4')
@@ -132,9 +132,11 @@ def stream():
 
     return Response(generate(), mimetype='multipart/x-mixed-replace; boundary=frame')
 
+from flask import redirect
+
 @app.route('/')
 def home():
-    return "Welcome to the Weapon Detection System"
+    return redirect('/stream')
 
 @app.route('/screenshots/<filename>')
 def serve_screenshot(filename):
